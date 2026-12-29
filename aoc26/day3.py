@@ -1,3 +1,5 @@
+from itertools import combinations
+
 if __name__ == "__main__":
 
     with open(0) as data:
@@ -18,7 +20,26 @@ if __name__ == "__main__":
                             squares += 1
                             # print(f"found square: ({x},{y})-({x+delta},{y+delta})")
 
-                trees.add((x, y))
+                trees.add((x, max - y))
 
-    print(trees)
     print("Part 1: ", squares)
+
+    squares = 0
+    edges = combinations(trees, 2)
+    for edge in edges:
+        a, b = edge
+        if a[1] < b[1]:
+            a, b = b, a
+        xa, ya = a
+        xb, yb = b
+        if xa >= xb and ya > yb:
+            xd = xa - xb
+            yd = ya - yb
+            c = (xa - yd, ya + xd)
+            d = (xb - yd, yb + xd)
+            # print(f"test square: {a} {b} {c} {d}")
+            if c in trees and d in trees:
+                # print(f"found square: {a} {b} {c} {d}")
+                squares += 1
+            
+    print("Part 2: ", squares)
